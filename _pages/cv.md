@@ -43,9 +43,7 @@ Skills
 
 Publications
 ======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
+  <ul>{% include publication-list.html posts=site.publications entry_template="archive-single-cv.html" %}</ul>
   
 Talks
 ======

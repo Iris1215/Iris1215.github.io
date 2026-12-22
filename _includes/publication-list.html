@@ -1,0 +1,6 @@
+{% assign numbered_groups = include.posts | group_by_exp: "post", "post.slug | split: '-' | first | plus: 0" | sort: "name" %}
+{% for group in numbered_groups reversed %}
+  {% for post in group.items %}
+    {% include {{ include.entry_template }} %}
+  {% endfor %}
+{% endfor %}

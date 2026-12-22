@@ -12,20 +12,12 @@ author_profile: true
 {% include base_path %}
 
 <h2>Conference and Journal Publications</h2><hr />
-{% for post in site.publications reversed %}
-  {% if post.pub_section == 'workshops' %}
-    {% continue %}
-  {% endif %}
-  {% include archive-single.html %}
-{% endfor %}
+{% assign papers = site.publications | where_exp: "post", "post.pub_section != 'workshops'" %}
+{% include publication-list.html posts=papers entry_template="archive-single.html" %}
 
 <h2>Organized Workshops</h2><hr />
-{% for post in site.publications reversed %}
-  {% unless post.pub_section == 'workshops' %}
-    {% continue %}
-  {% endunless %}
-  {% include archive-single.html %}
-{% endfor %}
+{% assign workshops = site.publications | where: "pub_section", "workshops" %}
+{% include publication-list.html posts=workshops entry_template="archive-single.html" %}
 
 
 
